@@ -216,6 +216,9 @@ public:
 
     TDynamicMatrix(size_t s = 1) : TDynamicVector<TDynamicVector<T>>(s)
     {
+        if (sz > MAX_MATRIX_SIZE) 
+            throw out_of_range("Matrix size is too large");
+
         for (size_t i = 0; i < sz; i++)
             pMem[i] = TDynamicVector<T>(sz);
     }
