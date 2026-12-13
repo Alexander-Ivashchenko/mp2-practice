@@ -2,23 +2,24 @@
 #include <iostream>
 #include <exception>
 
-int main() {
+int main()
+{
     std::cout << "Arithmetic expression calculator\n";
     std::cout << "Enter your expression: ";
 
     std::string line;
-    if (!std::getline(std::cin, line)) return 1;
+    std::getline(std::cin, line);
 
-    try {
+    try
+    {
         ArithmeticExpression exp(line);
-        std::string postfix = exp.GetPostfix();
-        std::cout << "Postfix form: " << postfix << '\n';
-
+        std::cout << "Postfix form: " << exp.GetPostfix() << '\n';
         double res = exp.Compute(exp.MakeVectorPair());
-        std::cout << "\nResult: " << res << '\n';
+        std::cout << "Result: " << res << '\n';
     }
-    catch (const std::exception& ex) {
-        std::cout << "Error: " << ex.what() << '\n';
+    catch (const std::exception& ex)
+    {
+        std::cout << ex.what() << '\n';
     }
     return 0;
 }

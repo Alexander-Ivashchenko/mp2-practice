@@ -8,24 +8,25 @@
 
 const std::size_t STACK_SIZE = 10000;
 
-class ArithmeticExpression {
+class ArithmeticExpression
+{
     std::string expression;
     const std::string all_operations = "+-*/()";
-
-    bool isOperation(char c) const;
-    bool isOperand(char c) const;
-    int getPriority(char c) const;
+    bool isOperation(char) const;
+    bool isOperand(char) const;
+    int  getPriority(char) const;
     void validate() const;
     std::vector<char> GetUnique() const;
-
 public:
-    explicit ArithmeticExpression(const std::string& exp) : expression(exp) {
+    explicit ArithmeticExpression(const std::string& exp)
+        : expression(exp)
+    {
         validate();
     }
 
     std::string GetPostfix() const;
-    double Compute(const std::vector<std::pair<char, double>>& vars) const;
+    double Compute(const std::vector<std::pair<char, double>>&) const;
     std::vector<std::pair<char, double>> MakeVectorPair() const;
 };
 
-#endif // __POSTFIX_FORM_H__
+#endif
