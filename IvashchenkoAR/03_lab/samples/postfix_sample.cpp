@@ -2,6 +2,7 @@
 #include <iostream>
 #include <exception>
 
+
 int main()
 {
     std::cout << "Arithmetic expression calculator\n";

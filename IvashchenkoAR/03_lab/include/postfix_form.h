@@ -18,6 +18,7 @@ class ArithmeticExpression
     void validate() const;
     std::vector<char> GetUnique() const;
 public:
+    ArithmeticExpression() : expression("") {}
     explicit ArithmeticExpression(const std::string& exp)
         : expression(exp)
     {

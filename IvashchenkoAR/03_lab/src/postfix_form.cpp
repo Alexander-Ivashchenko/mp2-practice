@@ -29,24 +29,49 @@ void ArithmeticExpression::validate() const
     for (char c : expression)
     {
         if (c == ' ') continue;
+
         if (c == '(') balance++;
         else if (c == ')') balance--;
         if (balance < 0) throw std::invalid_argument("Wrong bracket order");
 
         if (state == State::Expect_Operand)
         {
-            if (isOperand(c)) { state = State::Expect_Operation; continue; }
-            else if (isOperation(c) && c != '(')  throw std::invalid_argument("Operation or ')' when operand expected");
-            else if (c == '(')                    continue;
-            else                                  throw std::invalid_argument("Unknown expression");
+            if (isOperand(c))
+            {
+                state = State::Expect_Operation;
+                continue;
+            }
+            else if (c == '(')
+            {
+                continue;
+            }
+            else if (isOperation(c))
+            {
+                throw std::invalid_argument("Operation when operand expected");
+            }
+            else
+            {
+                throw std::invalid_argument("Unknown symbol");
+            }
         }
         else
         {
-            if (isOperation(c) && c != ')' && c != '(') { state = State::Expect_Operand; continue; }
-            if (c == ')')                               continue;
-            throw std::invalid_argument("Operand or '(' when operation expected");
+            if (isOperation(c) && c != '(' && c != ')')
+            {
+                state = State::Expect_Operand;
+                continue;
+            }
+            else if (c == ')')
+            {
+                continue;
+            }
+            else
+            {
+                throw std::invalid_argument("Operand when operation expected");
+            }
         }
     }
+
     if (balance != 0) throw std::invalid_argument("Wrong bracket order");
     if (state != State::Expect_Operation)
         throw std::invalid_argument("Expression is empty or ends with operation");
@@ -60,11 +85,17 @@ std::string ArithmeticExpression::GetPostfix() const
     for (char c : expression)
     {
         if (c == ' ') continue;
+
         if (isOperand(c))
+        {
             operands.push(c);
+        }
         else if (isOperation(c))
         {
-            if (c == '(') operations.push(c);
+            if (c == '(')
+            {
+                operations.push(c);
+            }
             else if (c == ')')
             {
                 while (!operations.is_empty() && operations.top() != '(')
@@ -87,6 +118,7 @@ std::string ArithmeticExpression::GetPostfix() const
             }
         }
     }
+
     while (!operations.is_empty())
     {
         operands.push(operations.top());
@@ -115,7 +147,12 @@ double ArithmeticExpression::Compute(const std::vector<std::pair<char, double>>&
             bool found = false;
             for (const auto& p : vars)
             {
-                if (p.first == c) { x = p.second; found = true; break; }
+                if (p.first == c)
+                {
+                    x = p.second;
+                    found = true;
+                    break;
+                }
             }
             if (!found) throw std::invalid_argument(std::string("No value ") + c);
             operand_val.push(x);
@@ -123,9 +160,12 @@ double ArithmeticExpression::Compute(const std::vector<std::pair<char, double>>&
         else
         {
             if (operand_val.is_empty()) throw std::invalid_argument("Malformed postfix");
-            double op2 = operand_val.top(); operand_val.pop();
+            double op2 = operand_val.top();
+            operand_val.pop();
+
             if (operand_val.is_empty()) throw std::invalid_argument("Malformed postfix");
-            double op1 = operand_val.top(); operand_val.pop();
+            double op1 = operand_val.top();
+            operand_val.pop();
 
             double res = 0.0;
             switch (c)
@@ -141,6 +181,7 @@ double ArithmeticExpression::Compute(const std::vector<std::pair<char, double>>&
             operand_val.push(res);
         }
     }
+
     if (operand_val.is_empty()) throw std::invalid_argument("Malformed postfix");
     return operand_val.top();
 }
@@ -152,7 +193,10 @@ std::vector<char> ArithmeticExpression::GetUnique() const
     {
         if (!isOperand(c)) continue;
         bool seen = false;
-        for (char v : uniq) if (v == c) { seen = true; break; }
+        for (char v : uniq)
+        {
+            if (v == c) { seen = true; break; }
+        }
         if (!seen) uniq.push_back(c);
     }
     return uniq;
